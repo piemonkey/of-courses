@@ -32,7 +32,9 @@ export default class DebtRepayService extends Service {
       const [debter, debt] = owe.pop()!
       if (-debit > debt) {
         repayments.push({ from: debter, to: debtee, amount: debt })
-        owed.unshift([debtee, debit + debt])
+        if (debit + debt <= -0.01) {
+          owed.unshift([debtee, debit + debt])
+        }
       } else {
         repayments.push({ from: debter, to: debtee, amount: -debit })
         owe.push([debter, debt + debit])

@@ -100,4 +100,23 @@ module('Unit | Service | debt-repay', function (hooks) {
       { from: 'Soura', to: 'Maïlys', amount: 17 },
     ])
   })
+
+  test('it handles amounts with rounding problems', function (assert) {
+    const balances: Purchases = new Map([
+      ["Gaelle", -0.6451612903225807],
+      ["Gobs", 0.3258064516129032],
+      ["Leo", 0.3193548387096774],
+      ["Maïlys", 0],
+      ["Rich", 0],
+      ["Soura", 0]
+    ])
+    const service = this.owner.lookup('service:debt-repay')
+
+    const payments = service.repay(balances)
+
+    assert.deepEqual(payments, [
+      { from: 'Gobs', to: 'Gaelle', amount: 0.3258064516129032 },
+      { from: 'Leo', to: 'Gaelle', amount: 0.3193548387096774 },
+    ])
+  })
 })
